@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { Card, CardContent } from '@/components/ui/card';
 import { ChevronLeft, ChevronRight, Trash2, Eye, UserMinus, UserCheck } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { formatDateOnly } from '@/lib/dateOnly';
 
 interface EmpRow {
   id: string; employee_code: string; name: string; department: string;
@@ -395,7 +396,7 @@ export default function EmployeesClient({ employees: initialEmployees, viewerRol
                         {emp.email}
                       </td>
                       <td className="px-4 py-3 text-xs text-muted-foreground whitespace-nowrap" onClick={() => router.push(`/dashboard/employees/${emp.id}`)}>
-                        {new Date(emp.join_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                        {formatDateOnly(emp.join_date, { day: 'numeric', month: 'short', year: 'numeric' })}
                       </td>
                       <td className="px-4 py-3">
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold"

@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardDescription } from '@/components/ui/
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import type { Employee } from '@/types';
+import { formatDateOnly } from '@/lib/dateOnly';
 
 interface DashboardClientProps {
   employee: Employee;
@@ -22,7 +23,7 @@ function getInitials(name: string) {
 }
 
 function formatDate(d: string) {
-  return new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  return formatDateOnly(d, { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
 function formatRelativeTime(dateStr: string): string {

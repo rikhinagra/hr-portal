@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { Pencil, Trash2, Monitor, Package, ChevronDown, CalendarDays, Eye } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import type { Employee, EquipmentRequest } from '@/types';
+import { formatDateOnly } from '@/lib/dateOnly';
 
 type EquipmentRow = EquipmentRequest & {
   employee: Pick<Employee, 'id' | 'name' | 'email' | 'employee_code' | 'department'> | null;
@@ -174,7 +175,7 @@ export default function EquipmentClient({ employee, initialRequests, employees }
   };
 
   const fmtDate = (d: string | null) =>
-    d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+    d ? formatDateOnly(d, { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
 
   const fmtValue = (v: number | null) =>
     v != null ? `₹${Number(v).toLocaleString('en-IN')}` : '—';

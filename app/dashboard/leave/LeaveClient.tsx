@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { Mail, ArrowRight, ChevronDown, CalendarDays } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import type { Employee, LeaveRequest, CompOffClaim } from '@/types';
+import { formatDateOnly } from '@/lib/dateOnly';
 
 interface LeaveClientProps {
   employee: Employee;
@@ -224,9 +225,9 @@ export default function LeaveClient({ employee, initialLeaves, initialClaims }: 
                     <td className="px-4 py-3 text-foreground">{formatLeaveType(l.leave_type)}</td>
                     <td className="px-4 py-3 whitespace-nowrap text-foreground">
                       <span className="flex items-center gap-1.5">
-                        {new Date(l.start_date).toLocaleDateString('en-IN')}
+                        {formatDateOnly(l.start_date)}
                         <ArrowRight className="size-3 flex-shrink-0 text-muted-foreground" />
-                        {new Date(l.end_date).toLocaleDateString('en-IN')}
+                        {formatDateOnly(l.end_date)}
                       </span>
                     </td>
                     <td className="px-4 py-3 font-semibold text-foreground">{Number(l.days) === 0.5 ? 'Half Day' : l.days}</td>
@@ -275,9 +276,9 @@ export default function LeaveClient({ employee, initialLeaves, initialClaims }: 
                 <span className="text-xs text-muted-foreground">{Number(l.days) === 0.5 ? 'Half Day' : `${l.days} day${l.days !== 1 ? 's' : ''}`}</span>
               </div>
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-2">
-                <span>{new Date(l.start_date).toLocaleDateString('en-IN')}</span>
+                <span>{formatDateOnly(l.start_date)}</span>
                 <ArrowRight className="size-3 flex-shrink-0" />
-                <span>{new Date(l.end_date).toLocaleDateString('en-IN')}</span>
+                <span>{formatDateOnly(l.end_date)}</span>
               </div>
               <p className="text-xs text-muted-foreground mb-3" style={{ wordBreak: 'break-word' }}>{l.reason}</p>
               {canManageLeave && l.status === 'pending' && (isAdmin || l.employee?.id !== employee.id) && (
@@ -320,8 +321,8 @@ export default function LeaveClient({ employee, initialLeaves, initialClaims }: 
                 ) : claims.map(c => (
                   <tr key={c.id} className="hover:bg-muted/40 transition-colors">
                     <td className="px-4 py-3 font-semibold text-foreground whitespace-nowrap">{c.employee?.name ?? 'Unknown'}</td>
-                    <td className="px-4 py-3 text-foreground whitespace-nowrap">{new Date(c.work_date).toLocaleDateString('en-IN')}</td>
-                    <td className="px-4 py-3 text-foreground whitespace-nowrap">{c.intended_leave_date ? new Date(c.intended_leave_date).toLocaleDateString('en-IN') : '—'}</td>
+                    <td className="px-4 py-3 text-foreground whitespace-nowrap">{formatDateOnly(c.work_date)}</td>
+                    <td className="px-4 py-3 text-foreground whitespace-nowrap">{c.intended_leave_date ? formatDateOnly(c.intended_leave_date) : '—'}</td>
                     <td className="px-4 py-3 text-muted-foreground" style={{ maxWidth: '240px', wordBreak: 'break-word', whiteSpace: 'normal' }}>{c.reason}</td>
                     <td className="px-4 py-3"><StatusBadge status={c.status} /></td>
                     {canManageLeave && (
@@ -360,10 +361,10 @@ export default function LeaveClient({ employee, initialLeaves, initialClaims }: 
                 <StatusBadge status={c.status} />
               </div>
               <div className="text-xs text-muted-foreground mb-1">
-                Worked on: <span className="font-semibold text-foreground">{new Date(c.work_date).toLocaleDateString('en-IN')}</span>
+                Worked on: <span className="font-semibold text-foreground">{formatDateOnly(c.work_date)}</span>
               </div>
               <div className="text-xs text-muted-foreground mb-2">
-                Comp-off on: <span className="font-semibold text-foreground">{c.intended_leave_date ? new Date(c.intended_leave_date).toLocaleDateString('en-IN') : '—'}</span>
+                Comp-off on: <span className="font-semibold text-foreground">{c.intended_leave_date ? formatDateOnly(c.intended_leave_date) : '—'}</span>
               </div>
               <p className="text-xs text-muted-foreground mb-3" style={{ wordBreak: 'break-word' }}>{c.reason}</p>
               {canManageLeave && c.status === 'pending' && (isAdmin || c.employee?.id !== employee.id) && (

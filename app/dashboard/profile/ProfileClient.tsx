@@ -7,6 +7,7 @@ import { Paperclip, FolderOpen, Pencil, ChevronDown, ExternalLink, Monitor, Cale
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import type { Employee, EmployeeDocument, EquipmentRequest } from '@/types';
+import { formatDateOnly } from '@/lib/dateOnly';
 
 interface Props {
   employee: Employee;
@@ -23,7 +24,7 @@ function getInitials(name: string) {
 }
 function fmt(d?: string | null) {
   if (!d) return '—';
-  return new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+  return formatDateOnly(d, { day: 'numeric', month: 'long', year: 'numeric' });
 }
 function fmtSize(bytes: number | null) {
   if (!bytes) return '';
@@ -658,7 +659,7 @@ export default function ProfileClient({ employee: initialEmployee, documents: in
                             <div className="flex flex-wrap gap-x-4 gap-y-0.5 mt-1.5 text-xs text-muted-foreground">
                               {eq.device_info && <span>Device: {eq.device_info}</span>}
                               {eq.date_of_issue && (
-                                <span>Issued: {new Date(eq.date_of_issue).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                                <span>Issued: {formatDateOnly(eq.date_of_issue, { day: 'numeric', month: 'short', year: 'numeric' })}</span>
                               )}
                               {eq.total_value != null && (
                                 <span>Value: ₹{Number(eq.total_value).toLocaleString('en-IN')}</span>
